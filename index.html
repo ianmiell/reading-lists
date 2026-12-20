@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading lists</title>
+<meta name="description" content="Annotated reading lists: critical theory, James Joyce studies and psychoanalysis, each with a map of which texts take up which.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#131211);--ink:light-dark(#151413,#ecebe6);--mute:light-dark(#5d5a55,#a6a39c);
+--line:light-dark(#e2e0da,#2d2b28);--band:light-dark(#f5f4f0,#1b1a18)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Serif 4",Georgia,serif}
+h1,h2,.sans{font-family:Archivo,"Helvetica Neue",Arial,sans-serif}
+.band{padding-block:clamp(24px,4vw,52px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--ink);color:var(--bg)}
+h1{font-size:clamp(34px,5.2vw,52px);line-height:1.05;font-weight:800;margin:0 0 12px;letter-spacing:-.01em}
+header p{margin:0;max-width:62ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
+.card{--a:#d4261c;display:flex;flex-direction:column;border:1.5px solid var(--ink);border-radius:10px;overflow:hidden;color:inherit;text-decoration:none;background:var(--bg);transition:transform .15s}
+.card:hover{transform:translateY(-2px)}
+.card:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+.top{background:var(--a);color:#fff;padding:22px 22px 18px}
+.top h2{font-size:clamp(24px,2.8vw,30px);line-height:1.1;margin:0 0 6px}
+.top .by{font:500 15px/1.4 Archivo,sans-serif;opacity:.92}
+.body{padding:18px 22px 22px;display:flex;flex-direction:column;gap:14px;flex:1}
+.body p{margin:0}
+.prog{margin-top:auto;font:600 15px/1.4 Archivo,sans-serif}
+.bar{height:8px;background:var(--line);border-radius:4px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--a);width:0}
+.go{font:600 15px Archivo,sans-serif;color:var(--a)}
+footer{border-top:1.5px solid var(--ink);font-size:15px;color:var(--mute)}
+footer p{margin:0;max-width:80ch}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <h1>Reading lists</h1>
+  <p>Annotated reading lists, each in an order meant for a first read. Every text has a line on why to read it and where to start, and a map shows which texts on the list draw on or argue with which. Tick off what you have read as you go; progress is saved in this browser only.</p>
+ </div>
+</header>
+<main class="band">
+ <div class="wrap grid" id="lists"></div>
+</main>
+<footer class="band">
+ <div class="wrap"><p>Format after Papperoni's annotated reading lists, for example <a href="https://papperoni.com.br/lists/bf43c59c-3395-4251-9496-121226d4e573" style="color:var(--ink)">An Intro to AI</a>.</p></div>
+</footer>
+<script>
+{
+// n: number of texts on the list; key: the localStorage key the list saves its ticks under
+const L=[
+ {href:"/litcrit/",t:"An intro to critical theory",n:62,s:13,key:"ct-read-v1",a:"light-dark(#d4261c,#b8281e)",
+  w:"From Marx, Nietzsche and Freud through structuralism, the Frankfurt School, Lacan, Derrida and Foucault, to feminist, queer and postcolonial theory, Žižek, Fisher and Berlant."},
+ {href:"/joyce/",t:"An intro to James Joyce studies",n:85,s:13,key:"joyce-read-v1",a:"light-dark(#1d4fa3,#2a5bb0)",
+  w:"Joyce's own books from Dubliners to Finnegans Wake, the sources he built on, the lives and letters, the keys and annotations, and a century of criticism, ending with the trials and textual wars over Ulysses."},
+ {href:"/psychoanalysis/",t:"An intro to psychoanalysis",n:88,s:13,key:"psa-read-v1",a:"light-dark(#7a2e6e,#8a3a7e)",
+  w:"Freud's sources, books, cases and late theory, then Klein and the British school, Winnicott, Bion, the Americans, Lacan, feminist readings and the critics, ending with the case against Freud."}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const done=k=>{try{return JSON.parse(localStorage.getItem(k)||"[]").length}catch(e){return 0}};
+document.getElementById("lists").innerHTML=L.map(l=>{const d=Math.min(done(l.key),l.n);
+ return `<a class="card" href="${l.href}" style="--a:${l.a}"><div class="top"><h2>${esc(l.t)}</h2><div class="by">${l.n} texts · ${l.s} sections</div></div>
+ <div class="body"><p>${esc(l.w)}</p><div class="prog">${d?`${d} of ${l.n} read`:"Not started"}<div class="bar"><i style="width:${d/l.n*100}%"></i></div></div><span class="go">Open the list →</span></div></a>`}).join("");
+}
+</script>
+</body>
+</html>

@@ -14,6 +14,8 @@ Each list links back here from the top of its header.
 
 ## Adding a list
 
+An external list (like the Papperoni card) takes `ext` (a source line) instead of `n`, `s` and `key`, and gets no progress bar.
+
 Add an entry to the `L` array in `index.html` (path, title, number of texts and sections, localStorage key, accent colour, description), and add the new repo to `deploy/install-all.sh`.
 
 ## Publishing

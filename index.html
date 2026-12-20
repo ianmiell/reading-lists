@@ -60,11 +60,16 @@ const L=[
  {href:"/joyce/",t:"An intro to James Joyce studies",n:85,s:13,key:"joyce-read-v1",a:"light-dark(#1d4fa3,#2a5bb0)",
   w:"Joyce's own books from Dubliners to Finnegans Wake, the sources he built on, the lives and letters, the keys and annotations, and a century of criticism, ending with the trials and textual wars over Ulysses."},
  {href:"/psychoanalysis/",t:"An intro to psychoanalysis",n:88,s:13,key:"psa-read-v1",a:"light-dark(#7a2e6e,#8a3a7e)",
-  w:"Freud's sources, books, cases and late theory, then Klein and the British school, Winnicott, Bion, the Americans, Lacan, feminist readings and the critics, ending with the case against Freud."}
+  w:"Freud's sources, books, cases and late theory, then Klein and the British school, Winnicott, Bion, the Americans, Lacan, feminist readings and the critics, ending with the case against Freud."},
+ {href:"https://papperoni.com.br/lists/bf43c59c-3395-4251-9496-121226d4e573",t:"An Intro to AI",ext:"Papperoni · papperoni.com.br",a:"light-dark(#3d3a36,#4a4743)",
+  w:"Not mine: Papperoni's annotated reading list on AI, the format the lists above follow."}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const done=k=>{try{return JSON.parse(localStorage.getItem(k)||"[]").length}catch(e){return 0}};
-document.getElementById("lists").innerHTML=L.map(l=>{const d=Math.min(done(l.key),l.n);
+document.getElementById("lists").innerHTML=L.map(l=>{
+ if(l.ext)return `<a class="card" href="${l.href}" style="--a:${l.a}"><div class="top"><h2>${esc(l.t)}</h2><div class="by">${esc(l.ext)}</div></div>
+ <div class="body"><p>${esc(l.w)}</p><span class="go" style="margin-top:auto">Open on Papperoni ↗</span></div></a>`;
+ const d=Math.min(done(l.key),l.n);
  return `<a class="card" href="${l.href}" style="--a:${l.a}"><div class="top"><h2>${esc(l.t)}</h2><div class="by">${l.n} texts · ${l.s} sections</div></div>
  <div class="body"><p>${esc(l.w)}</p><div class="prog">${d?`${d} of ${l.n} read`:"Not started"}<div class="bar"><i style="width:${d/l.n*100}%"></i></div></div><span class="go">Open the list →</span></div></a>`}).join("");
 }

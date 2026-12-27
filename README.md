@@ -9,6 +9,7 @@ The lists, each its own repo next to this one:
 | `/litcrit/` | `critical-theory-reading-list` | `ct-read-v1` |
 | `/joyce/` | `james-joyce-reading-list` | `joyce-read-v1` |
 | `/psychoanalysis/` | `psychoanalysis-reading-list` | `psa-read-v1` |
+| `/modernism/` | `modernism-reading-list` | `modernism-read-v1` |
 
 Each list links back here from the top of its header.
 
